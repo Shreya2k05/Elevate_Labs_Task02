@@ -1,0 +1,196 @@
+:root {
+  --pink-very-light: #fff5f9;
+  --pink-light:      #ffe0ec;
+  --pink:            #ff69b4;
+  --pink-dark:       #d81b60;
+
+  --gray-dark: #444;
+  --white:     #ffffff;
+}
+
+/* --- Reset & Typography --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  background: linear-gradient(120deg, var(--pink-light) 0%, #fce4ec 100%);
+}
+
+/* --- Card Container --- */
+.container {
+  background: var(--white);
+  width: 100%;
+  max-width: 600px;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 8px 22px rgba(255, 105, 180, 0.25);
+}
+
+/* --- Heading --- */
+h1 {
+  text-align: center;
+  color: var(--pink-dark);
+  margin-bottom: 28px;
+  font-size: 2.1rem;
+}
+
+/* =====================
+   Customization Bar
+   ===================== */
+.customize-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.customize-bar select {
+  flex: 1 1 250px;
+  appearance: none;
+  padding: 10px 12px;
+  border: 2px solid var(--pink-light);
+  background: var(--pink-very-light) url("data:image/svg+xml;utf8,<svg fill='%23d81b60' height='16' viewBox='0 0 24 24' width='16' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>") right 10px center / 10px no-repeat;
+  border-radius: 10px;
+  color: var(--gray-dark);
+  cursor: pointer;
+}
+
+/* =====================
+   Task Form
+   ===================== */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+form input[type="text"],
+form input[type="datetime-local"] {
+  flex: 1 1 250px;
+  padding: 10px 12px;
+  border: 2px solid var(--pink-light);
+  border-radius: 10px;
+  background: var(--pink-very-light);
+}
+
+form button {
+  flex: 1 1 120px;
+  padding: 10px;
+  background: var(--pink);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+form button:hover {
+  background: var(--pink-dark);
+}
+
+/* =====================
+   Task List
+   ===================== */
+ul {
+  list-style: none;
+}
+
+.task {
+  background: var(--pink-very-light);
+  border-left: 6px solid var(--pink-dark);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.25s;
+}
+
+.task:hover {
+  transform: translateY(-2px);
+}
+
+.task.completed {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.task-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.task-time {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.task-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.task-actions button {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--pink-dark);
+  transition: color 0.25s;
+}
+
+.task-actions button:hover {
+  color: var(--pink);
+}
+
+/* =====================
+   Theme Variations
+   ===================== */
+body.theme-dark {
+  background: #1e1e2f;
+  color: var(--white);
+}
+body.theme-dark .container {
+  background: #2c2c3e;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+}
+body.theme-dark form input,
+body.theme-dark .customize-bar select {
+  background: #3a3a4d;
+  border-color: #55556d;
+  color: var(--white);
+}
+body.theme-dark .task {
+  background: #3a3a4d;
+  border-left-color: var(--pink);
+}
+
+body.theme-light {
+  background: #eeeeee;
+  color: #222;
+}
+body.theme-light .container {
+  background: var(--white);
+}
+body.theme-light form input,
+body.theme-light .customize-bar select {
+  background: #fafafa;
+  border-color: #dddddd;
+}
+body.theme-light .task {
+  background: #fafafa;
+  border-left-color: var(--pink);
+}
